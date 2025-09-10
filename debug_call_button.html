@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Call Button</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; }
+        .input-group { display: flex; gap: 10px; align-items: center; }
+        input { padding: 8px; width: 200px; }
+        button { padding: 8px 16px; cursor: pointer; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .log { margin-top: 20px; padding: 10px; background: #f5f5f5; font-family: monospace; max-height: 200px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>Debug Call Button</h1>
+
+    <div class="test-section">
+        <h2>Test Phone Number Input</h2>
+        <div class="input-group">
+            <input type="tel" id="test-phone" placeholder="+1234567890" value="">
+            <button id="test-call-btn" disabled>Test Call</button>
+        </div>
+        <p><small>Enter a phone number to enable the button. Try: +1234567890 or 1234567890</small></p>
+    </div>
+
+    <div class="test-section">
+        <h2>Debug Functions</h2>
+        <button onclick="testValidation('+1234567890')">Test Valid Number</button>
+        <button onclick="testValidation('1234567890')">Test Number Without +</button>
+        <button onclick="testValidation('abc123')">Test Invalid Input</button>
+        <button onclick="forceEnable()">Force Enable Button</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <div class="log" id="debug-log">
+        <strong>Debug Log:</strong><br>
+        Page loaded. Open browser console for more detailed logs.<br>
+    </div>
+
+    <script>
+        const logEl = document.getElementById('debug-log');
+        const phoneInput = document.getElementById('test-phone');
+        const callBtn = document.getElementById('test-call-btn');
+
+        function log(message) {
+            console.log(message);
+            logEl.innerHTML += new Date().toLocaleTimeString() + ': ' + message + '<br>';
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function validatePhoneNumber(phoneNumber) {
+            log('Validating phone number: "' + phoneNumber + '"');
+
+            // More lenient pattern for initial validation
+            const basicPattern = /^[\+]?[\d\s\-\(\)]{7,}$/;  // At least 7 characters
+            const strictPattern = /^\+[1-9]\d{8,14}$/;  // Must start with + and have 9-15 digits total
+
+            if (callBtn) {
+                if (phoneNumber && phoneNumber.length > 0) {
+                    // For now, let's enable the button if there's any reasonable input
+                    if (phoneNumber.length >= 7 && !/[a-zA-Z]/.test(phoneNumber)) {
+                        callBtn.disabled = false;
+                        log('✅ Button enabled');
+                    } else {
+                        callBtn.disabled = true;
+                        log('❌ Button disabled - input too short or contains letters');
+                    }
+                } else {
+                    callBtn.disabled = true;
+                    log('❌ Button disabled - no input');
+                }
+            }
+        }
+
+        // Event listeners
+        phoneInput.addEventListener('input', (e) => {
+            validatePhoneNumber(e.target.value);
+        });
+
+        callBtn.addEventListener('click', () => {
+            const phoneNumber = phoneInput.value.trim();
+            log('Call button clicked with number: ' + phoneNumber);
+
+            // Clean up the phone number
+            let cleanNumber = phoneNumber.replace(/[\s\-\(\)]/g, '');
+
+            // Ensure it starts with +
+            if (!cleanNumber.startsWith('+')) {
+                cleanNumber = '+' + cleanNumber;
+            }
+
+            log('Cleaned phone number: ' + cleanNumber);
+            alert('Would call: ' + cleanNumber);
+        });
+
+        // Debug functions
+        window.testValidation = function(phoneNumber) {
+            phoneInput.value = phoneNumber;
+            validatePhoneNumber(phoneNumber);
+        };
+
+        window.forceEnable = function() {
+            callBtn.disabled = false;
+            log('Button force enabled');
+        };
+
+        window.clearLog = function() {
+            logEl.innerHTML = '<strong>Debug Log:</strong><br>';
+        };
+
+        // Initial validation
+        validatePhoneNumber(phoneInput.value);
+
+        log('Debug page ready. Try entering different phone numbers above.');
+    </script>
+</body>
+</html>

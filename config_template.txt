@@ -1,0 +1,21 @@
+# Twilio Configuration Template
+# Copy this to .env and fill in your actual values
+
+# Twilio Configuration
+# Get these from your Twilio Console: https://console.twilio.com/
+TWILIO_ACCOUNT_SID=your_account_sid_here
+TWILIO_AUTH_TOKEN=your_auth_token_here
+TWILIO_NUMBER=+1234567890
+
+# Webhook Configuration
+# Use ngrok or similar service to expose localhost for Twilio webhooks
+NGROK_URL=http://localhost:8000
+
+# Application Configuration
+VALIDATE_TWILIO_REQUESTS=false
+DEBUG=true
+
+# Audio Processing Configuration
+AUDIO_SAMPLE_RATE=8000
+AUDIO_CHANNELS=1
+AUDIO_FORMAT=mulaw

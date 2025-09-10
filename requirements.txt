@@ -1,0 +1,32 @@
+# Core Dependencies
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-dotenv==1.0.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+aiofiles==23.2.1
+
+# Development Dependencies
+pytest==7.4.3
+pytest-asyncio==0.21.1
+black==23.11.0
+flake8==6.1.0
+mypy==1.7.1
+pre-commit==3.5.0
+
+# Twilio Integration
+twilio==8.13.0
+
+# Audio Processing
+numpy==1.24.3
+scipy==1.11.3
+librosa==0.10.0
+soxr==0.3.7
+
+# Machine Learning (for YAMNet)
+tensorflow
+tensorflow-hub==0.15.0
+
+# Additional useful packages
+httpx==0.25.2  # For testing FastAPI endpoints
+psutil==5.9.0   # For system monitoring and performance metrics

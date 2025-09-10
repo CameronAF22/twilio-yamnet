@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twilio Audio Streamer</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Twilio Live Audio Stream</h1>
+        </header>
+
+        <main class="main-content">
+            <section class="call-section">
+                <h2>Make a Call</h2>
+                <form id="call-form">
+                    <input type="tel" id="phone-number" placeholder="+15551234567" required>
+                    <button type="submit" id="call-button">Call</button>
+                </form>
+            </section>
+
+            <section class="status-section">
+                <h2>Status</h2>
+                <div id="status-display" class="status-idle">Idle</div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
